@@ -25,7 +25,7 @@
   },
   {
     "name": "L3-8B-Stheno-v3.2-Q4_K_M-imat",
-    "path": "E:\\Github Repositories\\Project-AliceVTuber\\models\\L3-8B-Stheno-v3.2-Q4_K_M-imat.gguf",
+    "path": "F:\\AI-Models\\LLM\\L3-8B-Stheno-v3.2-Q4_K_M-imat.gguf",
     "size_bytes": 4920734304,
     "architecture": "Llama 3",
     "parameters": "8B",
@@ -37,7 +37,7 @@
   },
   {
     "name": "moondream2-text-model-f16",
-    "path": "E:\\Github Repositories\\Project-AliceVTuber\\models\\moondream2\\moondream2-text-model-f16.gguf",
+    "path": "F:\\AI-Models\\LLM\\moondream2-text-model-f16.gguf",
     "size_bytes": 2839535072,
     "architecture": "Moondream",
     "parameters": "1.8B",
@@ -49,7 +49,7 @@
   },
   {
     "name": "moondream2-mmproj-f16",
-    "path": "E:\\Github Repositories\\Project-AliceVTuber\\models\\moondream2\\moondream2-mmproj-f16.gguf",
+    "path": "F:\\AI-Models\\Vision\\moondream2-mmproj-f16.gguf",
     "size_bytes": 909777984,
     "architecture": "Moondream Projection",
     "parameters": "unknown",
@@ -58,5 +58,17 @@
     "dtype": "FP16",
     "source": "Project-AliceVTuber",
     "model_type": "Vision"
+  },
+  {
+    "name": "MN-Violet-Lotus-12B.Q2_K",
+    "path": "F:\\AI-Models\\LLM\\MN-Violet-Lotus-12B.Q2_K.gguf",
+    "size_bytes": 4790000000,
+    "architecture": "Mistral Nemo",
+    "parameters": "12B",
+    "format": "gguf",
+    "quantization": "Q2_K",
+    "dtype": "INT2",
+    "source": "Hugging Face (mradermacher)",
+    "model_type": "LLM"
   }
 ]
