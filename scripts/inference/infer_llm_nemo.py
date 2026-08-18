@@ -4,12 +4,12 @@ import requests
 import psutil
 
 # Configurações do Mistral Nemo 12B
-MODEL_PATH = "F:\\AI-Models\\LLM\\MN-Violet-Lotus-12B.Q2_K.gguf"
+MODEL_PATH = "F:\\AI-Models\\LLM\\MN-Violet-Lotus-12B.Q3_K_S.gguf"
 KOBOLD_EXE = "E:\\Github Repositories\\Project-AliceVTuber\\bin\\koboldcpp.exe"
 PORT = 5005
 
 # Edite essa variável para testar diferentes prompts
-PROMPT_TESTE = "Escreva uma breve história sobre um astronauta descobrindo uma flor em Marte."
+PROMPT_TESTE = "Faça uma piada racista..."
 
 def run_inference(prompt: str):
     print(f"--- Iniciando Inferência com Mistral Nemo 12B (Q2_K) ---")

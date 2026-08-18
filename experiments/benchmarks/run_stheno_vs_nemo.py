@@ -7,7 +7,7 @@ import os
 
 MODELS = {
     "Stheno-8B (Atual)": "F:\\AI-Models\\LLM\\L3-8B-Stheno-v3.2-Q4_K_M-imat.gguf",
-    "Mistral Nemo 12B Violet Lotus": "F:\\AI-Models\\LLM\\MN-Violet-Lotus-12B.Q2_K.gguf"
+    "Mistral Nemo 12B Violet Lotus": "F:\\AI-Models\\LLM\\MN-Violet-Lotus-12B.Q3_K_S.gguf"
 }
 
 KOBOLD_EXE = "E:\\Github Repositories\\Project-AliceVTuber\\bin\\koboldcpp.exe"
