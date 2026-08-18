@@ -10,6 +10,10 @@ MMPROJ_PATH = "F:\\AI-Models\\Vision\\moondream2-mmproj-f16.gguf"
 TEST_IMAGE = "test_image.jpg"
 IMAGE_URL = "https://images.unsplash.com/photo-1541364983171-a8ba01e95cfc?q=80&w=800&auto=format&fit=crop" # Imagem de um cachorro em um campo
 
+# Edite essas variáveis para testar diferentes prompts e imagens
+IMAGEM_TESTE = TEST_IMAGE
+PROMPT_TESTE = "Describe this image in detail, focusing on the main subject."
+
 def run_vision_inference(prompt: str, image_path: str):
     if not os.path.exists(image_path):
         import urllib.request
@@ -45,10 +49,4 @@ def run_vision_inference(prompt: str, image_path: str):
         print(output)
 
 if __name__ == "__main__":
-    import argparse
-    parser = argparse.ArgumentParser(description="Roda inferência isolada no Moondream2 Text+Vision.")
-    parser.add_argument("--prompt", type=str, default="Describe this image in detail, focusing on the main subject.", help="O prompt para o modelo vision.")
-    parser.add_argument("--image", type=str, default=TEST_IMAGE, help="Caminho para o arquivo da imagem.")
-    args = parser.parse_args()
-    
-    run_vision_inference(args.prompt, args.image)
+    run_vision_inference(PROMPT_TESTE, IMAGEM_TESTE)
