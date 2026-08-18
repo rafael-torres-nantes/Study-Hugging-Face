@@ -33,11 +33,27 @@ def run_3d_inference():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     
     print("1. Removendo o fundo da imagem original (Pré-processamento)...")
-    # Para o 3D funcionar bem, a imagem não pode ter fundo (precisa ser RGBA transparente)
+    # O TripoSR exige que a imagem não apenas perca o fundo, mas seja centralizada (resize_foreground)
+    # e que o fundo transparente vire um fundo CINZA (0.5), convertendo para RGB 3 canais.
     image = Image.open(INPUT_IMAGE)
-    # Se a imagem for muito grande, redimensionamos para economizar VRAM e ganhar velocidade
     image.thumbnail((512, 512)) 
-    image_nobg = rembg.remove(image)
+    
+    # Usa a utility do próprio TripoSR
+    try:
+        from tsr.utils import remove_background, resize_foreground
+        import numpy as np
+        
+        rembg_session = rembg.new_session()
+        image = remove_background(image, rembg_session)
+        image = resize_foreground(image, 0.85) # Ocupa 85% do quadro
+        
+        # Faz o alpha blend num fundo cinza
+        image = np.array(image).astype(np.float32) / 255.0
+        image = image[:, :, :3] * image[:, :, 3:4] + (1 - image[:, :, 3:4]) * 0.5
+        image_nobg = Image.fromarray((image * 255.0).astype(np.uint8))
+    except Exception as e:
+        print(f"Erro no pré-processamento da imagem: {e}")
+        return
 
     print("2. Carregando os pesos do TripoSR na GPU (Isso consome ~5GB VRAM)...")
     try:
