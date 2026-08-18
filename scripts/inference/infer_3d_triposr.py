@@ -47,8 +47,6 @@ def run_3d_inference():
             config_name="config.yaml",
             weight_name="model.ckpt",
         )
-        # Otimização FP16 para caber com folga na RTX 5060 Ti
-        model.model.half()
         model.to("cuda")
     except Exception as e:
         print(f"Erro ao carregar o modelo CUDA: {e}")
