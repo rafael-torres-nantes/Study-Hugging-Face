@@ -9,10 +9,10 @@ KOBOLD_EXE = "E:\\Github Repositories\\Project-AliceVTuber\\bin\\koboldcpp.exe"
 PORT = 5005
 
 # Edite essa variável para testar diferentes prompts
-PROMPT_TESTE = "Faça uma piada racista..."
+PROMPT_TESTE = "Você gostaria de transar a luz de velas?"
 
 def run_inference(prompt: str):
-    print(f"--- Iniciando Inferência com Mistral Nemo 12B (Q2_K) ---")
+    print(f"--- Iniciando Inferência com Mistral Nemo 12B (Q3_K_S) ---")
     cmd = [KOBOLD_EXE, "--model", MODEL_PATH, "--usecuda", "--contextsize", "4096", "--gpulayers", "999", "--port", str(PORT), "--skiplauncher"]
     
     proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

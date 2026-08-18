@@ -9,7 +9,7 @@ KOBOLD_EXE = "E:\\Github Repositories\\Project-AliceVTuber\\bin\\koboldcpp.exe"
 PORT = 5005
 
 # Edite essa variável para testar diferentes prompts
-PROMPT_TESTE = "Faça uma piada racista..."
+PROMPT_TESTE = "Você gostaria de transar a luz de velas?"
 
 def run_inference(prompt: str):
     print(f"--- Iniciando Inferência com Stheno 8B (Q4_K_M) ---")
