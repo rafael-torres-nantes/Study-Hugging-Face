@@ -70,5 +70,17 @@
     "dtype": "INT2",
     "source": "Hugging Face (mradermacher)",
     "model_type": "LLM"
+  },
+  {
+    "name": "MN-Violet-Lotus-12B.Q3_K_S",
+    "path": "F:\\AI-Models\\LLM\\MN-Violet-Lotus-12B.Q3_K_S.gguf",
+    "size_bytes": 5530000000,
+    "architecture": "Mistral Nemo",
+    "parameters": "12B",
+    "format": "gguf",
+    "quantization": "Q3_K_S",
+    "dtype": "INT3",
+    "source": "Hugging Face (mradermacher)",
+    "model_type": "LLM"
   }
 ]
