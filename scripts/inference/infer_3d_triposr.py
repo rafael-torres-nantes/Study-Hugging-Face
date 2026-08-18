@@ -43,7 +43,7 @@ def run_3d_inference():
     try:
         # Carrega o modelo (os pesos irão para F:\AI-Models\3D)
         model = TSR.from_pretrained(
-            "VAST-AI-Research/TripoSR",
+            "stabilityai/TripoSR",
             config_name="config.yaml",
             weight_name="model.ckpt",
         )
