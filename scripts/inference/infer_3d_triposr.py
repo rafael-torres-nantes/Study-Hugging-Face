@@ -76,7 +76,7 @@ def run_3d_inference():
         scene_codes = model(image_nobg, device="cuda")
         
         print("4. Extraindo geometria e exportando para .obj...")
-        meshes = model.extract_mesh(scene_codes)
+        meshes = model.extract_mesh(scene_codes, True)
         
         output_path = os.path.join(OUTPUT_DIR, "output_mesh.obj")
         # O TripoSR permite configurar a resolução da malha (resolution=256 é padrão/rápido)
