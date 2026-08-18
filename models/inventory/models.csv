@@ -1,6 +1,6 @@
 name,original_path,centralized_path,size,format,architecture,parameters,quantization,dtype,source,model_type
 faster-whisper-large-v3,C:\Users\Rafael\.cache\huggingface\hub\models--Systran--faster-whisper-large-v3,pending,3087284237,bin,Whisper,1550M,unknown,FP16/INT8,HF Cache,STT
 faster-whisper-base,F:\ai-cache\huggingface\hub\models--Systran--faster-whisper-base,pending,145217532,bin,Whisper,74M,unknown,FP16/INT8,HF Cache,STT
-L3-8B-Stheno-v3.2-Q4_K_M-imat,E:\Github Repositories\Project-AliceVTuber\models\L3-8B-Stheno-v3.2-Q4_K_M-imat.gguf,pending,4920734304,gguf,Llama 3,8B,Q4_K_M,INT4,Project-AliceVTuber,LLM
-moondream2-text-model-f16,E:\Github Repositories\Project-AliceVTuber\models\moondream2\moondream2-text-model-f16.gguf,pending,2839535072,gguf,Moondream,1.8B,F16,FP16,Project-AliceVTuber,LLM/Vision
-moondream2-mmproj-f16,E:\Github Repositories\Project-AliceVTuber\models\moondream2\moondream2-mmproj-f16.gguf,pending,909777984,gguf,Moondream Projection,unknown,F16,FP16,Project-AliceVTuber,Vision
+L3-8B-Stheno-v3.2-Q4_K_M-imat,E:\Github Repositories\Project-AliceVTuber\models\L3-8B-Stheno-v3.2-Q4_K_M-imat.gguf,F:\AI-Models\LLM\L3-8B-Stheno-v3.2-Q4_K_M-imat.gguf,4920734304,gguf,Llama 3,8B,Q4_K_M,INT4,Project-AliceVTuber,LLM
+moondream2-text-model-f16,E:\Github Repositories\Project-AliceVTuber\models\moondream2\moondream2-text-model-f16.gguf,F:\AI-Models\LLM\moondream2-text-model-f16.gguf,2839535072,gguf,Moondream,1.8B,F16,FP16,Project-AliceVTuber,LLM/Vision
+moondream2-mmproj-f16,E:\Github Repositories\Project-AliceVTuber\models\moondream2\moondream2-mmproj-f16.gguf,F:\AI-Models\Vision\moondream2-mmproj-f16.gguf,909777984,gguf,Moondream Projection,unknown,F16,FP16,Project-AliceVTuber,Vision

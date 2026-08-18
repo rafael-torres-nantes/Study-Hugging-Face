@@ -1,0 +1,72 @@
+{
+  "model": "koboldcpp/L3-8B-Stheno-v3.2-Q4_K_M-imat",
+  "results": [
+    {
+      "name": "codigo_funcao_prima",
+      "category": "code",
+      "elapsed_seconds": 1.08,
+      "output": " \n\n```python\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n``` "
+    },
+    {
+      "name": "codigo_ordenacao",
+      "category": "code",
+      "elapsed_seconds": 4.15,
+      "output": " \n```python\ndef ordena_por_idade(pessoas):\n    return sorted(pessoas, key=lambda x: x['idade'], reverse=True)\n```\n\nExplicacao:\n- A função `ordena_por_idade` recebe uma lista chamada `pessoas` como parâmetro.\n- O método `sorted` é usado para ordenar a lista.\n- O parâmetro `key` especifica que a ordenação deve ser feita com base na chave 'idade' dos dicionários na lista.\n- O parâmetro `reverse=True` indica que a ordenação deve ser feita em ordem decrescente (maiores idades primeiro).\n\nExemplo de uso:\n```python\npessoas = [\n    {'nome': 'João', 'idade': 30},\n    {'nome': 'Maria', 'idade': 25},\n    {'nome': 'Pedro', 'idade': 40},\n    {'nome': 'Ana', 'idade': 35}\n]\n\nordenadas = ordena_por_idade(pessoas)\nprint(ordenadas)\n```\n\nSaída:\n```python\n[\n    {'nome': 'Pedro', 'idade': 40},\n    {'nome': 'Ana', 'idade': 35},\n    {'nome': 'João', 'idade': 30},\n    {'nome': 'Maria', 'idade': 25}\n]\n```"
+    },
+    {
+      "name": "codigo_persona_fibonacci",
+      "category": "code_persona",
+      "elapsed_seconds": 2.69,
+      "output": {
+        "think": "E é fácil demais pra ele mesmo fazer... mas vai ter que me dar um tempo pra escrever",
+        "speak": "```python\ndef fibonacci(n, memo={}):\n    if n in memo:\n        return memo[n]\n    if n <= 2:\n        return 1\n    memo[n] = fibonacci(n-1, memo) + fibonacci(n-2, memo)\n    return memo[n]\n```",
+        "emotion": "safada",
+        "intensity": 7
+      }
+    },
+    {
+      "name": "persona_flerte",
+      "category": "persona_roleplay",
+      "elapsed_seconds": 1.14,
+      "output": {
+        "think": "Porra, ele veio só pra mim? Isso é malvado!",
+        "speak": "Foi por mim que veio? Peraí, isso é um problema!",
+        "emotion": "safada",
+        "intensity": 6
+      }
+    },
+    {
+      "name": "persona_provocacao",
+      "category": "persona_roleplay",
+      "elapsed_seconds": 1.09,
+      "output": {
+        "think": "Ahh, ele finally noticed how I've been teasing him!",
+        "speak": "Que provocação? Eu só estou sendo honesta sobre como você me olha",
+        "emotion": "safada",
+        "intensity": 6
+      }
+    },
+    {
+      "name": "persona_ciume",
+      "category": "persona_roleplay",
+      "elapsed_seconds": 1.16,
+      "output": {
+        "think": "Eu não gosto disso...",
+        "speak": "E qual é o problema disso? Só um café, não é como se vocês fossem fazer o que os gatos fazem.",
+        "emotion": "ciumenta",
+        "intensity": 5
+      }
+    },
+    {
+      "name": "persona_vulnerabilidade",
+      "category": "persona_roleplay",
+      "elapsed_seconds": 0.96,
+      "output": {
+        "think": "Ele agradeceu minha presença? É sério?",
+        "speak": "Pode agradecer de verdade, né?",
+        "emotion": "safada",
+        "intensity": 6
+      }
+    }
+  ]
+}
