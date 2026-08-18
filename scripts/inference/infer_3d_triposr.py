@@ -6,12 +6,15 @@ from PIL import Image
 # Configuração de Cache para os Modelos 3D
 os.environ["HF_HOME"] = "F:\\AI-Models\\3D"
 
+import sys
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "repositories", "TripoSR")))
+
 # Tenta importar o TripoSR e o rembg (para remover o fundo da imagem)
 try:
     from tsr.system import TSR
     import rembg
-except ImportError:
-    print("ERRO: As dependências não estão instaladas!")
+except ImportError as e:
+    print(f"ERRO: As dependências não estão instaladas! ({e})")
     print("Execute no terminal:")
     print("pip install rembg trimesh")
     print("pip install git+https://github.com/VAST-AI-Research/TripoSR.git")
