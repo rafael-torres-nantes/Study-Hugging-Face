@@ -9,17 +9,20 @@ def run_stt_inference():
         print("Erro: Instale o faster-whisper primeiro (pip install faster-whisper)")
         return
 
-    # Usamos o Whisper Base armazenado no cache do HuggingFace
+    # Usamos o Whisper Base e forçamos o download para o disco F:
     MODEL_SIZE = "base"
+    MODEL_CACHE_DIR = "F:\\AI-Models\\Audio"
+    
     print(f"Carregando Whisper modelo '{MODEL_SIZE}' na GPU (INT8)...")
     
     # Se quiser testar o modelo grande, mude para "large-v3"
-    # device="cuda" e compute_type="int8" rodam de forma super otimizada na sua 5060 Ti
-    model = WhisperModel(MODEL_SIZE, device="cuda", compute_type="int8")
+    # download_root garante que os pesos não fujam para o C:\Users\Rafael\.cache
+    model = WhisperModel(MODEL_SIZE, device="cuda", compute_type="int8", download_root=MODEL_CACHE_DIR)
 
     # Vamos baixar um arquivo de áudio curto de teste
-    TEST_AUDIO = "test_audio.wav"
-    AUDIO_URL = "https://www2.cs.uic.edu/~i101/SoundFiles/BabyElephantWalk60.wav" 
+    TEST_AUDIO = "test_audio.ogg"
+    # Link estável do Wikimedia Commons para áudio de teste (fala humana clara)
+    AUDIO_URL = "https://upload.wikimedia.org/wikipedia/commons/1/1f/George_W_Bush_Columbia_FINAL.ogg" 
     
     if not os.path.exists(TEST_AUDIO):
         import urllib.request
