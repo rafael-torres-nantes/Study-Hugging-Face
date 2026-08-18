@@ -1,0 +1,38 @@
+[
+  {
+    "name": "faster-whisper-large-v3",
+    "path": "C:\\Users\\Rafael\\.cache\\huggingface\\hub\\models--Systran--faster-whisper-large-v3",
+    "size_bytes": 3087284237,
+    "architecture": "Whisper",
+    "parameters": "1550M",
+    "format": "bin (ctranslate2)",
+    "quantization": "unknown",
+    "dtype": "FP16/INT8",
+    "tokenizer": "WhisperTokenizer",
+    "context": "30s chunks",
+    "source": "Hugging Face Cache",
+    "repository": "Systran/faster-whisper-large-v3",
+    "license": "MIT",
+    "compatibility": "faster-whisper",
+    "vram_requirements": "3GB-5GB",
+    "runtime": "CTranslate2"
+  },
+  {
+    "name": "faster-whisper-base",
+    "path": "F:\\ai-cache\\huggingface\\hub\\models--Systran--faster-whisper-base",
+    "size_bytes": 145217532,
+    "architecture": "Whisper",
+    "parameters": "74M",
+    "format": "bin (ctranslate2)",
+    "quantization": "unknown",
+    "dtype": "FP16/INT8",
+    "tokenizer": "WhisperTokenizer",
+    "context": "30s chunks",
+    "source": "Hugging Face Cache",
+    "repository": "Systran/faster-whisper-base",
+    "license": "MIT",
+    "compatibility": "faster-whisper",
+    "vram_requirements": "< 1GB",
+    "runtime": "CTranslate2"
+  }
+]

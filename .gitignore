@@ -1,0 +1,35 @@
+# Models and weights
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+
+# Caches
+.cache/
+__pycache__/
+*.pyc
+
+# Datasets
+*.arrow
+*.parquet
+*.jsonl
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+
+# Secrets
+.env
+.netrc
+*.key
+*.pem
+
+# IDEs
+.vscode/
+.idea/
