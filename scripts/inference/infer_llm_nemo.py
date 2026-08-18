@@ -8,7 +8,7 @@ MODEL_PATH = "F:\\AI-Models\\LLM\\MN-Violet-Lotus-12B.Q2_K.gguf"
 KOBOLD_EXE = "E:\\Github Repositories\\Project-AliceVTuber\\bin\\koboldcpp.exe"
 PORT = 5005
 
-def run_inference():
+def run_inference(prompt: str):
     print(f"--- Iniciando Inferência com Mistral Nemo 12B (Q2_K) ---")
     cmd = [KOBOLD_EXE, "--model", MODEL_PATH, "--usecuda", "--contextsize", "4096", "--gpulayers", "999", "--port", str(PORT), "--skiplauncher"]
     
@@ -25,10 +25,9 @@ def run_inference():
             
     if not started:
         print("Falha ao carregar o modelo.")
-        proc.kill()
+        proc.terminate()
         return
 
-    prompt = "Escreva uma breve história sobre um astronauta descobrindo uma flor em Marte."
     print(f"\n[Prompt]: {prompt}")
     
     res = requests.post(
@@ -39,9 +38,17 @@ def run_inference():
     print("\n[Resposta do Mistral Nemo 12B]:")
     print(res.json()["results"][0]["text"].strip())
     
+    print("\nDesligando servidor e liberando VRAM...")
     parent = psutil.Process(proc.pid)
-    for child in parent.children(recursive=True): child.kill()
-    parent.kill()
+    for child in parent.children(recursive=True):
+        child.terminate()
+    parent.terminate()
+    proc.wait()
 
 if __name__ == "__main__":
-    run_inference()
+    import argparse
+    parser = argparse.ArgumentParser(description="Roda inferência isolada no Mistral Nemo 12B.")
+    parser.add_argument("--prompt", type=str, default="Escreva uma breve história sobre um astronauta descobrindo uma flor em Marte.", help="O prompt para o modelo.")
+    args = parser.parse_args()
+    
+    run_inference(args.prompt)

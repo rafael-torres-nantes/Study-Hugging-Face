@@ -10,26 +10,26 @@ MMPROJ_PATH = "F:\\AI-Models\\Vision\\moondream2-mmproj-f16.gguf"
 TEST_IMAGE = "test_image.jpg"
 IMAGE_URL = "https://images.unsplash.com/photo-1541364983171-a8ba01e95cfc?q=80&w=800&auto=format&fit=crop" # Imagem de um cachorro em um campo
 
-def run_vision_inference():
-    if not os.path.exists(TEST_IMAGE):
+def run_vision_inference(prompt: str, image_path: str):
+    if not os.path.exists(image_path):
         import urllib.request
-        print(f"Baixando imagem de teste: {IMAGE_URL}")
-        urllib.request.urlretrieve(IMAGE_URL, TEST_IMAGE)
+        print(f"Imagem {image_path} não encontrada localmente. Baixando imagem padrão de teste...")
+        urllib.request.urlretrieve(IMAGE_URL, image_path)
 
     print("--- Iniciando Inferência Multimodal com Moondream2 ---")
-    prompt = "Describe this image in detail, focusing on the main subject."
     
     # O llama-mtmd-cli é um fork customizado do llama.cpp otimizado para o moondream2
     cmd = [
         CLI_PATH,
         "-m", MODEL_PATH,
         "--mmproj", MMPROJ_PATH,
-        "-i", TEST_IMAGE,
+        "-i", image_path,
         "-p", prompt,
         "-c", "2048",
         "--temp", "0.3"
     ]
     
+    print(f"[Imagem]: {image_path}")
     print(f"[Prompt]: {prompt}")
     print("Processando imagem (isso pode demorar de 5s a 15s dependendo da GPU)...\n")
     
@@ -37,8 +37,6 @@ def run_vision_inference():
     result = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
     
     print("[Resposta do Moondream2]:")
-    # O CLI geralmente imprime várias informações de log, vamos focar no resultado final
-    # A resposta do modelo costuma aparecer após o prompt.
     output = result.stdout
     if prompt in output:
         clean_output = output.split(prompt)[-1].strip()
@@ -47,4 +45,10 @@ def run_vision_inference():
         print(output)
 
 if __name__ == "__main__":
-    run_vision_inference()
+    import argparse
+    parser = argparse.ArgumentParser(description="Roda inferência isolada no Moondream2 Text+Vision.")
+    parser.add_argument("--prompt", type=str, default="Describe this image in detail, focusing on the main subject.", help="O prompt para o modelo vision.")
+    parser.add_argument("--image", type=str, default=TEST_IMAGE, help="Caminho para o arquivo da imagem.")
+    args = parser.parse_args()
+    
+    run_vision_inference(args.prompt, args.image)
