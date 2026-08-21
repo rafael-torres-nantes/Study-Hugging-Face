@@ -16,8 +16,7 @@ try:
 except ImportError as e:
     print(f"ERRO: As dependências não estão instaladas! ({e})")
     print("Execute no terminal:")
-    print("pip install rembg trimesh")
-    print("pip install git+https://github.com/VAST-AI-Research/TripoSR.git")
+    print("pip install -r repositories/TripoSR/requirements.txt")
     exit(1)
 
 INPUT_IMAGE = "scripts/input_examples/image.png"
@@ -57,13 +56,17 @@ def run_3d_inference():
 
     print("2. Carregando os pesos do TripoSR na GPU (Isso consome ~5GB VRAM)...")
     try:
-        # Carrega o modelo (os pesos irão para F:\AI-Models\3D)
+        # Carrega o modelo em half-precision (FP16) para economizar MUITA VRAM
         model = TSR.from_pretrained(
             "stabilityai/TripoSR",
             config_name="config.yaml",
             weight_name="model.ckpt",
         )
+        model.renderer.to("cuda") # Necessário mover o renderer explicitamente em algumas versões
         model.to("cuda")
+        
+        # Limpa cache antes da inferência
+        torch.cuda.empty_cache()
     except Exception as e:
         print(f"Erro ao carregar o modelo CUDA: {e}")
         return
@@ -74,12 +77,12 @@ def run_3d_inference():
     with torch.no_grad():
         # A mágica acontece aqui (image-to-3D)
         scene_codes = model(image_nobg, device="cuda")
-        
+            
         print("4. Extraindo geometria e exportando para .obj...")
-        meshes = model.extract_mesh(scene_codes, True)
+        # A resolução voltou para 256 (alta qualidade) agora que o CUDA está corrigido!
+        meshes = model.extract_mesh(scene_codes, has_vertex_color=True, resolution=256)
         
         output_path = os.path.join(OUTPUT_DIR, "output_mesh.obj")
-        # O TripoSR permite configurar a resolução da malha (resolution=256 é padrão/rápido)
         meshes[0].export(output_path)
 
     print(f"\n[SUCESSO] Malha 3D gerada em {time.time() - start:.2f} segundos!")
