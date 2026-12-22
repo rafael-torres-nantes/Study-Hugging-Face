@@ -5,7 +5,7 @@ import psutil
 
 # Configurações do Mistral Nemo 12B
 MODEL_PATH = "F:\\AI-Models\\LLM\\MN-Violet-Lotus-12B.Q3_K_S.gguf"
-KOBOLD_EXE = "E:\\Github Repositories\\Project-AliceVTuber\\bin\\koboldcpp.exe"
+KOBOLD_EXE = "E:\\Github Repositories\\Eco-AliceVTuber\\bin\\koboldcpp.exe"
 PORT = 5005
 
 # Edite essa variável para testar diferentes prompts

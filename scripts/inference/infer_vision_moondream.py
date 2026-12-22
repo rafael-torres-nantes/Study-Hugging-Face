@@ -2,7 +2,7 @@ import subprocess
 import os
 
 # Paths dos modelos de visão
-CLI_PATH = "E:\\Github Repositories\\Project-AliceVTuber\\bin\\llama-cpp\\llama-mtmd-cli.exe"
+CLI_PATH = "E:\\Github Repositories\\Eco-AliceVTuber\\bin\\llama-cpp\\llama-mtmd-cli.exe"
 MODEL_PATH = "F:\\AI-Models\\LLM\\moondream2-text-model-f16.gguf"
 MMPROJ_PATH = "F:\\AI-Models\\Vision\\moondream2-mmproj-f16.gguf"
 

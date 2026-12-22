@@ -32,7 +32,7 @@
     "format": "gguf",
     "quantization": "Q4_K_M",
     "dtype": "INT4",
-    "source": "Project-AliceVTuber",
+    "source": "Eco-AliceVTuber",
     "model_type": "LLM"
   },
   {
@@ -44,7 +44,7 @@
     "format": "gguf",
     "quantization": "F16",
     "dtype": "FP16",
-    "source": "Project-AliceVTuber",
+    "source": "Eco-AliceVTuber",
     "model_type": "LLM/Vision"
   },
   {
@@ -56,7 +56,7 @@
     "format": "gguf",
     "quantization": "F16",
     "dtype": "FP16",
-    "source": "Project-AliceVTuber",
+    "source": "Eco-AliceVTuber",
     "model_type": "Vision"
   },
   {

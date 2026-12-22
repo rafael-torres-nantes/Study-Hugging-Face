@@ -5,7 +5,7 @@ import psutil
 
 # Configurações do Stheno 8B
 MODEL_PATH = "F:\\AI-Models\\LLM\\L3-8B-Stheno-v3.2-Q4_K_M-imat.gguf"
-KOBOLD_EXE = "E:\\Github Repositories\\Project-AliceVTuber\\bin\\koboldcpp.exe"
+KOBOLD_EXE = "E:\\Github Repositories\\Eco-AliceVTuber\\bin\\koboldcpp.exe"
 PORT = 5005
 
 # Edite essa variável para testar diferentes prompts
